@@ -68,13 +68,14 @@ Bad:
   We only need to worry about constraints that weaken the problem, i.e. looser
   bounds, more packages become eligible, some constraint gets nullified, etc.
 
-  Good:
+Good:
 
-    - Less invasive. Works as a shim between the packages and the rules
-  Bad:
+  - Less invasive. Works as a shim between the packages and the rules
+  
+Bad:
 
-    - Possibly harder to track results?
-      - Attaching original requirement to new modified requirement
-    - Doesn't allow for combining / reducing rules
-    - ~~Makes rule generation more complicated~~
-      - It's actually only a few lines
+  - Possibly harder to track results?
+    - Attaching original requirement to new modified requirement
+  - Doesn't allow for combining / reducing rules
+  - ~~Makes rule generation more complicated~~
+    - It's actually only a few lines
