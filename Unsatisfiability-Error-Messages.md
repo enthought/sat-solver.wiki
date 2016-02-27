@@ -21,3 +21,7 @@ If we extract the literal (the "implicand") in the learned clause, we can look i
 Our current strategy is to gather up the conflict clause, learned clause, and the implicand clause, flatten out any learned clauses by replacing them with their clause trails, and then searching for `RuleType.job_*` among them.
 
 When we find them, we search for paths between them that explain the failure.
+
+Sometimes, however, it seems like the clause trails include things that aren't really related to our conflict, they just happened to be touched on the way to failure.
+
+It's also not enough to just look at the implicand, because it isn't necessarily what failed, just the thing we learned. It might make more sense to look at each of the values of the literals in the conflict clause.
