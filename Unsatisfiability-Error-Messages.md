@@ -31,9 +31,12 @@ If we extract the literal (the "implicand") in the learned clause, we can look i
   exists.
 - Filter that list of paths down to just the paths which have the greatest
   number of job clauses in it. There may be more than one.
+  - An alternative might be to find a minimal set of paths that include all of
+    the end points that are part of any path.
 - Starting with the *shortest* paths, filter out paths which do not include any
   clauses that have not already been seen in a previous path.
 
 This should produce a short, unique path for each conflict we've bumped into
 during the failure. In the normal case, this will just be a single path, but in
 the case of multi-way conflicts, it might be more than one.
+
