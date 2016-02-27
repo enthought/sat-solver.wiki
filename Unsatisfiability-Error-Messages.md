@@ -18,10 +18,22 @@ When the sat-solver terminates unsuccessfully, we're left with three things.
 
 If we extract the literal (the "implicand") in the learned clause, we can look it up in our dict of `id -> assigning clause` to find the clause that led to its assignment. My current understanding is that if for some reason the solver had come to this conflict from the opposite direction, this "implicand clause" would be the conflict clause and vice versa.
 
-Our current strategy is to gather up the conflict clause, learned clause, and the implicand clause, flatten out any learned clauses by replacing them with their clause trails, and then searching for `RuleType.job_*` among them.
+----
 
-When we find them, we search for paths between them that explain the failure.
+# Implementation #1
 
-Sometimes, however, it seems like the clause trails include things that aren't really related to our conflict, they just happened to be touched on the way to failure.
+- Get all "interesting" clauses by taking the conflict clause, learned clause,
+  and the implicand clause, flattening out any learned clauses by replacing
+  them with their clause trails.
+- Then searching this set for clauses with `RuleType.job_*` rules. These are
+  the rules that came straight from the user.
+- Find the shortest paths connecting each pair of these job clauses, if it
+  exists.
+- Filter that list of paths down to just the paths which have the greatest
+  number of job clauses in it. There may be more than one.
+- Starting with the *shortest* paths, filter out paths which do not include any
+  clauses that have not already been seen in a previous path.
 
-It's also not enough to just look at the implicand, because it isn't necessarily what failed, just the thing we learned. It might make more sense to look at each of the values of the literals in the conflict clause.
+This should produce a short, unique path for each conflict we've bumped into
+during the failure. In the normal case, this will just be a single path, but in
+the case of multi-way conflicts, it might be more than one.
