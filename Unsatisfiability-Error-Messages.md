@@ -20,7 +20,7 @@ If we extract the literal (the "implicand") in the learned clause, we can look i
 
 ----
 
-# Implementation #1
+# Implementation #1 (CURRENT)
 
 - Get all "interesting" clauses by taking the conflict clause, learned clause,
   and the implicand clause, flattening out any learned clauses by replacing
@@ -40,7 +40,7 @@ This should produce a short, unique path for each conflict we've bumped into
 during the failure. In the normal case, this will just be a single path, but in
 the case of multi-way conflicts, it might be more than one.
 
-# Implementation #2
+# Implementation #2 (PROPOSED)
 
 This should work just like #1 except that we find *all* shortest paths between
 conflicting requirements.
