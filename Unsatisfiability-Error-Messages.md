@@ -40,3 +40,11 @@ This should produce a short, unique path for each conflict we've bumped into
 during the failure. In the normal case, this will just be a single path, but in
 the case of multi-way conflicts, it might be more than one.
 
+# Implementation #2
+
+This should work just like #1 except that we find *all* shortest paths between
+conflicting requirements.
+
+For example if We want to install `A0`, which depends on `B0` and `B1`, as well
+as `D0`, which *conflicts* with `B0` and `B1` then we show both failing paths,
+not just `B1`, which is what we are most likely to do now.
