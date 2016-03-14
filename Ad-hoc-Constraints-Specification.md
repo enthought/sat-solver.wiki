@@ -24,7 +24,7 @@ Newer
 |`>= 1.1.1-1` | `*`          |
 |`< 1.1.1-1`  | `< 1.1.1-1`  |
 |`<= 1.1.1-1` | `<= 1.1.1-1` |
-|`^= 1.1.1`   | `<= 1.1.1`   |
+|`^= 1.1.1`   | `<= 1.1.1-*` |
 |`== 1.1.1-1` | `<= 1.1.1-1` |
 |`!= 1.1.1-1` | `!= 1.1.1-1` |
 
@@ -60,7 +60,7 @@ Bad:
   - How do we represent the altered requirements? `AbstractPackageRule`?
   - Might be hard to tie new rules to their original packages and/or jobs.
 
-#### Create new `Requirement` objects with updated constraints (currently implemented)
+#### Create new `Requirement` objects with updated constraints
 
   Before passing anything to the rules generator, transform each repository of
   packages according to the ad-hoc rules.
@@ -79,3 +79,18 @@ Bad:
   - Doesn't allow for combining / reducing rules
   - ~~Makes rule generation more complicated~~
     - It's actually only a few lines
+
+#### Give modification rules to the pool  (Currently implemented)
+
+  Here we just attach the constraint modification information to the pool itself.
+  When we ask the pool for packages with `what_provides()` it will transparently
+  transform the requirement as necessary.
+
+Good
+  - Makes it very difficult to accidentally forget to transform a rule
+  - Only requires changing the `Pool` and its initialization code
+
+Bad
+  - Can still access original packages via the repositories directly.
+  - We lose the ability to know if a rule has come from a modified constraint.
+    This might be fixable with more book-keeping.
